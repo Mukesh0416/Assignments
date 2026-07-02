@@ -1,11 +1,26 @@
-n = int(input())  # enter the total number of student
+try:
+    n = int(input())  # enter the total number of students
+    if n <= 0:
+        raise ValueError("Number of students must be positive")
+except ValueError as e:
+    print(f"Invalid input: {e}")
+    exit(1)
 
-marks = list( map( int,input().split()))   # enter the marks
+try:
+    marks = list(map(int, input().split()))  # enter the marks
+except ValueError:
+    print("Invalid input: expected space-separated integers")
+    exit(1)
 
-avg = sum(marks)/n  #Average of the marks
-count = 0  # initiallizing the count as o
+if len(marks) < n:
+    print(f"Error: expected {n} marks but got {len(marks)}")
+    exit(1)
 
-for i in marks:  # iterating over the marks
-    if i > avg:  # giving condition :if the mark is greater than average marks 
-        count+=1 # if condition staifies : count = count+1
+avg = sum(marks) / n  # average of the marks
+count = 0
+
+for i in marks:
+    if i > avg:
+        count += 1
+
 print(count)
