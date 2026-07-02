@@ -1,11 +1,14 @@
-n= int ( input()) # enter the number of deliveries
-a = list (map ( int, input().split()))  # enter the delivery distance in KM
+def min_consecutive_diff(arr):
+    """Find the minimum absolute difference between consecutive sorted elements."""
+    arr = sorted(arr)
+    m = abs(arr[1] - arr[0])
+    for i in range(len(arr) - 1):
+        if arr[i + 1] - arr[i] < m:
+            m = arr[i + 1] - arr[i]
+    return m
 
-a.sort() # sort the data
-m = abs( a[1] - a[0] )  # initialling the min value 
 
-for i in range( n-1 ):  # iterating over the range of deliveries
-    if a[i+1] - a[i] < m:   # giving condtion that the difference of the consecutive is less than the min
-        m = a[ i + 1 ] - a[i]  # if condn satifies then update the min value
-
-print(m)        
+if __name__ == "__main__":
+    n = int(input())
+    a = list(map(int, input().split()))
+    print(min_consecutive_diff(a))

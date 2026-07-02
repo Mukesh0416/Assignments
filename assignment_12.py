@@ -1,19 +1,26 @@
-n = int(input())
-
 from collections import defaultdict
 
-booking_count = defaultdict(int)
 
-for i in range(n):
-    user_id , hour = map(int,input().split())
-    booking_count[(user_id,hour)] += 1
+def find_booking_violators(bookings):
+    """Return sorted user IDs that book more than 3 times in the same hour."""
+    booking_count = defaultdict(int)
+    for user_id, hour in bookings:
+        booking_count[(user_id, hour)] += 1
+    violators = set()
+    for (user_id, hour), count in booking_count.items():
+        if count > 3:
+            violators.add(user_id)
+    return sorted(violators)
 
-violators = set()
-for (user_id, hour), count in booking_count.items():
-    if count > 3:
-        violators.add(user_id)
 
-if violators:
-    print(*sorted( violators))
-else:
-    print('NO violations')                
+if __name__ == "__main__":
+    n = int(input())
+    bookings = []
+    for i in range(n):
+        user_id, hour = map(int, input().split())
+        bookings.append((user_id, hour))
+    violators = find_booking_violators(bookings)
+    if violators:
+        print(*violators)
+    else:
+        print('NO violations')

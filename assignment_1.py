@@ -1,9 +1,12 @@
-n = int (input()) 
+def total_time(intervals):
+    """Calculate total time spent from (join_time, leave_time) intervals."""
+    return sum(leave - join for join, leave in intervals)
 
-tot_time = 0
 
-for i in range (n):
-    j_time , l_time = map(int,input().split())
-    tot_time += (l_time - j_time)
-
-print(tot_time)
+if __name__ == "__main__":
+    n = int(input())
+    intervals = []
+    for i in range(n):
+        j_time, l_time = map(int, input().split())
+        intervals.append((j_time, l_time))
+    print(total_time(intervals))

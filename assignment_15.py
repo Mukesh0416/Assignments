@@ -1,9 +1,9 @@
-n = int(input())
+def calculate_total_fine(days_late_list, rate=2):
+    """Calculate total fine: rate * days_late for each entry."""
+    return sum(rate * days for days in days_late_list)
 
-total_fine = 0
 
-for i in range (n):
-    days_late = int(input())
-    total_fine += 2 * days_late
-
-print("total_fine:",total_fine)
+if __name__ == "__main__":
+    n = int(input())
+    days_late_list = [int(input()) for _ in range(n)]
+    print("total_fine:", calculate_total_fine(days_late_list))

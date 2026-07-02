@@ -1,15 +1,21 @@
-n = int ( input()) #enter the number of deliveries 
-delayed_del = [] # create a empty list where delayed orders will be saved
+def find_delayed_deliveries(deliveries, threshold=15):
+    """Return indices of deliveries where actual - expected > threshold."""
+    delayed = []
+    for i, (expected, actual) in enumerate(deliveries):
+        if actual - expected > threshold:
+            delayed.append(i)
+    return delayed
 
-for i in range (n):  #iterating through the range of delivery orders
-    expected , actual = list ( map ( int, input().split()))  # providing two delivery duration 
-                                                             #  expected delivery time and actual time 
-    if actual - expected > 15 :  # providing condition :  if the differnce is greater than the 15 minutes
 
-        delayed_del .append(i) # if the condition satisfies then update the empty list
-
-if delayed_del:   # if the delayed order list has atleast one value than the condition is true else false
-    for i in delayed_del:
-        print(i)  # print the indices of delayed orders
-else:
-    print('No Delay')
+if __name__ == "__main__":
+    n = int(input())
+    deliveries = []
+    for i in range(n):
+        expected, actual = map(int, input().split())
+        deliveries.append((expected, actual))
+    delayed = find_delayed_deliveries(deliveries)
+    if delayed:
+        for i in delayed:
+            print(i)
+    else:
+        print('No Delay')
