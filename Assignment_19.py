@@ -1,15 +1,29 @@
-n = int ( input()) #enter the number of deliveries 
-delayed_del = [] # create a empty list where delayed orders will be saved
+try:
+    n = int(input())  # enter the number of deliveries
+    if n < 0:
+        raise ValueError("Number of deliveries must be non-negative")
+except ValueError as e:
+    print(f"Invalid input: {e}")
+    exit(1)
 
-for i in range (n):  #iterating through the range of delivery orders
-    expected , actual = list ( map ( int, input().split()))  # providing two delivery duration 
-                                                             #  expected delivery time and actual time 
-    if actual - expected > 15 :  # providing condition :  if the differnce is greater than the 15 minutes
+delayed_del = []  # list where delayed orders will be saved
 
-        delayed_del .append(i) # if the condition satisfies then update the empty list
+for i in range(n):  # iterating through the range of delivery orders
+    try:
+        expected, actual = map(int, input().split())
+    except ValueError:
+        print(f"Invalid input at delivery {i+1}: expected two integers separated by space")
+        exit(1)
 
-if delayed_del:   # if the delayed order list has atleast one value than the condition is true else false
+    if actual < 0 or expected < 0:
+        print(f"Error at delivery {i+1}: time values cannot be negative")
+        exit(1)
+
+    if actual - expected > 15:
+        delayed_del.append(i)
+
+if delayed_del:
     for i in delayed_del:
-        print(i)  # print the indices of delayed orders
+        print(i)
 else:
     print('No Delay')

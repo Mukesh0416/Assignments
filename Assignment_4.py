@@ -1,13 +1,31 @@
-N=int(input())  # enter the number of lane
-vehicles = []   # creating the empty list for storing number of vehicles  
+try:
+    N = int(input())  # enter the number of lanes
+    if N <= 0:
+        raise ValueError("Number of lanes must be positive")
+except ValueError as e:
+    print(f"Invalid input for number of lanes: {e}")
+    exit(1)
 
-for i in range(N): # iterating though the range of lane
-    vehicles.append(int(input(f"enter number of vehicles in lane {i+1} :")))  # updating the empty list
+vehicles = []  # creating the empty list for storing number of vehicles
 
-tot_veh = sum(vehicles)  # suming up all the vehicles
+for i in range(N):  # iterating through the range of lanes
+    try:
+        count = int(input(f"enter number of vehicles in lane {i+1} :"))
+        if count < 0:
+            raise ValueError("Vehicle count cannot be negative")
+        vehicles.append(count)
+    except ValueError as e:
+        print(f"Invalid input for lane {i+1}: {e}")
+        exit(1)
 
-g_time = []   # green time 
+tot_veh = sum(vehicles)  # summing up all the vehicles
+
+if tot_veh == 0:
+    print("Error: total vehicles is zero, cannot distribute green time")
+    exit(1)
+
+g_time = []  # green time
 for v in vehicles:  # iterating through the list
-    g_time.append((v * 120)/tot_veh)  # updating the g_time list (distribuiting the 120 sec in each lane respectively)
+    g_time.append((v * 120) / tot_veh)  # distributing the 120 sec in each lane respectively
 
-print(g_time)    
+print(g_time)
