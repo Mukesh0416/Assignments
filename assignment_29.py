@@ -1,13 +1,14 @@
-n= int(input())
-transactions = list (map(int, input().split()))
+def is_valid_transaction_sequence(transactions):
+    """Check if running balance never goes negative."""
+    balance = 0
+    for t in transactions:
+        balance += t
+        if balance < 0:
+            return False
+    return True
 
-balance = 0
-valid = True
 
-for i in transactions:
-    balance +=i
-    if balance < 0 :
-        valid = False
-        break
-
-print('YES' if valid else 'NO')    
+if __name__ == "__main__":
+    n = int(input())
+    transactions = list(map(int, input().split()))
+    print('YES' if is_valid_transaction_sequence(transactions) else 'NO')

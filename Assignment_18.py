@@ -1,11 +1,10 @@
-n = int(input())  # enter the total number of student
+def count_above_average(marks):
+    """Count how many marks are above the average."""
+    avg = sum(marks) / len(marks)
+    return sum(1 for m in marks if m > avg)
 
-marks = list( map( int,input().split()))   # enter the marks
 
-avg = sum(marks)/n  #Average of the marks
-count = 0  # initiallizing the count as o
-
-for i in marks:  # iterating over the marks
-    if i > avg:  # giving condition :if the mark is greater than average marks 
-        count+=1 # if condition staifies : count = count+1
-print(count)
+if __name__ == "__main__":
+    n = int(input())
+    marks = list(map(int, input().split()))
+    print(count_above_average(marks))
