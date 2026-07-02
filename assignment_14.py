@@ -1,6 +1,8 @@
-n = int(input())
+from input_helpers import safe_int_input_bounded, safe_int_list_input
 
-arr = list(map(int,input().split()))
+n = safe_int_input_bounded()
+
+arr = safe_int_list_input(expected_len=n)
 
 evens = [x for x in arr if x % 2 == 0]
 odds = [x for x in arr if x % 2 != 0]
@@ -18,12 +20,11 @@ while i < len(evens) or j < len(odds):
     if evens_turns and i < len(evens):
         result.append(evens[i])
         i += 1
-        
 
     elif not evens_turns and j < len(odds):
         result.append(odds[j])
         j += 1
-    evens_turns = True 
+    evens_turns = True
 
 #append remaining elements
 

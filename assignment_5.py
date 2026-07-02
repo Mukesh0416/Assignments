@@ -1,6 +1,8 @@
-n = int ( input())
+from input_helpers import safe_int_input_bounded, safe_int_list_input
 
-percentages = list (map(int,input().split()))
+n = safe_int_input_bounded()
 
-for i in range (n):
-    print(percentages[i], end =" ")
+percentages = safe_int_list_input(expected_len=n)
+
+for i in range(n):
+    print(percentages[i], end=" ")

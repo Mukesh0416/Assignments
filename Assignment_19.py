@@ -1,14 +1,14 @@
-n = int ( input()) #enter the number of deliveries 
-delayed_del = [] # create a empty list where delayed orders will be saved
+from input_helpers import safe_int_input_bounded, safe_split_input
 
-for i in range (n):  #iterating through the range of delivery orders
-    expected , actual = list ( map ( int, input().split()))  # providing two delivery duration 
-                                                             #  expected delivery time and actual time 
-    if actual - expected > 15 :  # providing condition :  if the differnce is greater than the 15 minutes
+n = safe_int_input_bounded()  # enter the number of deliveries
+delayed_del = []  # create a empty list where delayed orders will be saved
 
-        delayed_del .append(i) # if the condition satisfies then update the empty list
+for i in range(n):  # iterating through the range of delivery orders
+    expected, actual = safe_split_input(expected_parts=2)  # providing two delivery duration
+    if actual - expected > 15:  # providing condition: if the difference is greater than 15 minutes
+        delayed_del.append(i)  # if the condition satisfies then update the empty list
 
-if delayed_del:   # if the delayed order list has atleast one value than the condition is true else false
+if delayed_del:  # if the delayed order list has atleast one value than the condition is true else false
     for i in delayed_del:
         print(i)  # print the indices of delayed orders
 else:
