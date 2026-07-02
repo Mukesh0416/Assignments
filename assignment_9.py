@@ -1,19 +1,13 @@
-n= int(input())
+from shared_utils import read_int, count_frequency_violations, report_violations
 
-request_count = {}
+n = read_int()
 
-violations = set()
+records = []
+for i in range(n):
+    user_id, minute = map(int, input().split())
+    records.append((user_id, minute))
 
-for i in range ( n ):
-    user_id , minute = map ( int, input().spit())
-    key = (user_id , minute)
-    request_count[key] = request_count.get(key,0) +1
-    if request_count[key] > 3:
-        violations.add(user_id)
+violator_keys = count_frequency_violations(records, key_fn=lambda r: r, threshold=3)
+violations = {k[0] for k in violator_keys}
 
-if violations:
-        
-    for user_id in sorted(violations):
-        print(user_id)
-else:
-    print('no violations')          
+report_violations(violations, no_violation_msg="no violations", sort=True)

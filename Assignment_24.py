@@ -1,11 +1,13 @@
-n= int ( input()) # enter the number of deliveries
-a = list (map ( int, input().split()))  # enter the delivery distance in KM
+from shared_utils import read_int, read_int_list
 
-a.sort() # sort the data
-m = abs( a[1] - a[0] )  # initialling the min value 
+n = read_int()
+a = read_int_list()
 
-for i in range( n-1 ):  # iterating over the range of deliveries
-    if a[i+1] - a[i] < m:   # giving condtion that the difference of the consecutive is less than the min
-        m = a[ i + 1 ] - a[i]  # if condn satifies then update the min value
+a.sort()
+m = abs(a[1] - a[0])
 
-print(m)        
+for i in range(n - 1):
+    if a[i + 1] - a[i] < m:
+        m = a[i + 1] - a[i]
+
+print(m)

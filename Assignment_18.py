@@ -1,11 +1,12 @@
-n = int(input())  # enter the total number of student
+from shared_utils import read_int, read_int_list
 
-marks = list( map( int,input().split()))   # enter the marks
+n = read_int()
+marks = read_int_list()
 
-avg = sum(marks)/n  #Average of the marks
-count = 0  # initiallizing the count as o
+avg = sum(marks) / n
+count = 0
 
-for i in marks:  # iterating over the marks
-    if i > avg:  # giving condition :if the mark is greater than average marks 
-        count+=1 # if condition staifies : count = count+1
+for i in marks:
+    if i > avg:
+        count += 1
 print(count)

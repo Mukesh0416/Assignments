@@ -1,18 +1,8 @@
-n = int(input())
+from shared_utils import read_int, read_int_list, detect_spikes, report_violations
 
-steps = list ( map (int,input().split()))
+n = read_int()
+steps = read_int_list()
 
-abnormal = []
+abnormal = detect_spikes(steps, window_size=5, multiplier=2)
 
-for i in range ( 5,n ):
-    avg_prev_5 = sum(steps[i-5:i]/5)
-    if steps[i] > 2 * avg_prev_5:
-        abnormal.append (i)
-
-if abnormal : 
-    for idx in abnormal:
-        print(idx)
-else:
-    print('no abnormal')
-    
-                    
+report_violations(abnormal, no_violation_msg="no abnormal")
