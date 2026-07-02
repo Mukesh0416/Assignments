@@ -1,5 +1,6 @@
-n = int (input())
+from shared_utils import read_int, read_int_list
 
-distance = list ( map (int,input().split()))
+n = read_int()
+distance = read_int_list()
 
-print( sum(distance))
+print(sum(distance))

@@ -1,18 +1,9 @@
-n = int(input())
+from shared_utils import read_int, read_int_list, max_consecutive_streak
 
-expenses = list( map(int, input().split()))
+n = read_int()
+expenses = read_int_list()
+Limit = read_int()
 
-Limit = int(input())
+result = max_consecutive_streak(expenses, condition=lambda e: e < Limit)
 
-max_streak = 0
-current_streak = 0
-
-for expense in expenses:
-    if expense < Limit:
-
-        current_streak += 1
-        max_streak = max( max_streak,current_streak)
-        
-    else:
-        current_streak = 0
-print(max_streak)        
+print(result)

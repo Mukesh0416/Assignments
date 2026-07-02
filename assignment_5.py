@@ -1,6 +1,8 @@
-n = int ( input())
+from shared_utils import read_int, read_int_list
 
-percentages = list (map(int,input().split()))
+n = read_int()
 
-for i in range (n):
-    print(percentages[i], end =" ")
+percentages = read_int_list()
+
+for i in range(n):
+    print(percentages[i], end=" ")

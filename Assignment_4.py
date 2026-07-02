@@ -1,13 +1,15 @@
-N=int(input())  # enter the number of lane
-vehicles = []   # creating the empty list for storing number of vehicles  
+from shared_utils import read_int
 
-for i in range(N): # iterating though the range of lane
-    vehicles.append(int(input(f"enter number of vehicles in lane {i+1} :")))  # updating the empty list
+N = read_int()
+vehicles = []
 
-tot_veh = sum(vehicles)  # suming up all the vehicles
+for i in range(N):
+    vehicles.append(int(input(f"enter number of vehicles in lane {i+1} :")))
 
-g_time = []   # green time 
-for v in vehicles:  # iterating through the list
-    g_time.append((v * 120)/tot_veh)  # updating the g_time list (distribuiting the 120 sec in each lane respectively)
+tot_veh = sum(vehicles)
 
-print(g_time)    
+g_time = []
+for v in vehicles:
+    g_time.append((v * 120) / tot_veh)
+
+print(g_time)

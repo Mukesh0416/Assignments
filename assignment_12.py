@@ -1,19 +1,16 @@
-n = int(input())
+from shared_utils import read_int, count_frequency_violations, report_violations
 
-from collections import defaultdict
+n = read_int()
 
-booking_count = defaultdict(int)
-
+records = []
 for i in range(n):
-    user_id , hour = map(int,input().split())
-    booking_count[(user_id,hour)] += 1
+    user_id, hour = map(int, input().split())
+    records.append((user_id, hour))
 
-violators = set()
-for (user_id, hour), count in booking_count.items():
-    if count > 3:
-        violators.add(user_id)
+violator_keys = count_frequency_violations(records, key_fn=lambda r: r, threshold=3)
+violators = {k[0] for k in violator_keys}
 
 if violators:
-    print(*sorted( violators))
+    print(*sorted(violators))
 else:
-    print('NO violations')                
+    print("NO violations")

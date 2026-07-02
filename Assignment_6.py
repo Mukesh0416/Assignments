@@ -1,17 +1,8 @@
-n = int(input())
+from shared_utils import read_int, read_int_list, detect_spikes, report_violations
 
-usage = list (map ( int, input().split()))
+n = read_int()
+usage = read_int_list()
 
-spikes = []
+spikes = detect_spikes(usage, window_size=3, multiplier=2)
 
-for i in range ( 3, n):
-    avg_prev_3 = (usage[i-1] + usage[i-2] + usage[i-3])/3
-
-    if usage[i] > 2*avg_prev_3 :
-        spikes.append(i)
-
-if spikes:
-    print(*spikes)
-
-else:
-    print(" no spikes")            
+report_violations(spikes, no_violation_msg=" no spikes")
