@@ -1,13 +1,18 @@
-N=int(input())  # enter the number of lane
-vehicles = []   # creating the empty list for storing number of vehicles  
+from input_helpers import safe_int_input_bounded, safe_int_input
 
-for i in range(N): # iterating though the range of lane
-    vehicles.append(int(input(f"enter number of vehicles in lane {i+1} :")))  # updating the empty list
+N = safe_int_input_bounded()  # enter the number of lane
+vehicles = []   # creating the empty list for storing number of vehicles
+
+for i in range(N):  # iterating though the range of lane
+    vehicles.append(safe_int_input(f"enter number of vehicles in lane {i+1} :"))  # updating the empty list
 
 tot_veh = sum(vehicles)  # suming up all the vehicles
 
-g_time = []   # green time 
+if tot_veh == 0:
+    raise SystemExit("Error: total vehicles cannot be zero.")
+
+g_time = []   # green time
 for v in vehicles:  # iterating through the list
     g_time.append((v * 120)/tot_veh)  # updating the g_time list (distribuiting the 120 sec in each lane respectively)
 
-print(g_time)    
+print(g_time)

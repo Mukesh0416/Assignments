@@ -1,5 +1,7 @@
-n = int (input())
+from input_helpers import safe_int_input_bounded, safe_int_list_input
 
-distance = list ( map (int,input().split()))
+n = safe_int_input_bounded()
 
-print( sum(distance))
+distance = safe_int_list_input(expected_len=n)
+
+print(sum(distance))
